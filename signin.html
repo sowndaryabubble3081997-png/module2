@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+</head>
+<style>
+    .container{
+        background: #EEAECA;
+background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(72, 91, 130, 1) 54%);
+       
+        width: auto;
+        height: auto;
+       
+        border-radius: 10px;
+        margin-top: 100px;
+        
+    }
+    .form-group{
+    margin-top: 30px;
+    margin-left: 650px;
+    font-family: cursive;
+    font-size: large;
+}
+h1{
+    text-align: center;
+}
+.signin{
+    margin-left: 730px;
+    margin-top: 10px;
+    background-color: black;
+    color: white;
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+@media((min-width:320px)and (max-width:600px)){
+    .container{
+        max-width: 400px;
+        max-height: 400px;
+
+    }}
+@media((min-width:425px)and (max-width:768px)){
+.container{
+    margin-left: 200px;
+    max-width: 400px;
+        max-height: 400px;
+        background: #0e0317;
+background: linear-gradient(90deg, rgba(14, 3, 23, 1) 0%, rgba(253, 29, 29, 1) 50%, rgba(252, 176, 69, 1) 100%);
+
+}}
+@media((min-width:320px)and (max-width:768px)){
+    .form-group{
+       margin-left: 5px;
+       margin-top: 5px;
+       color: beige;
+
+    }}
+@media((min-width:320px)and (max-width:768px)){
+    .signin{
+        margin-left: 100px;
+    }
+}
+</style>
+<body>
+    <div class="container">
+        <h1 >Sign in form</h1>
+        <form id="signin">
+    <div class="form-group ">
+    <label for="email">Email </label>
+    <input type="email" class="form-control" id="email"  placeholder="Enter email">
+    
+  </div>
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" class="form-control" id="password" placeholder="Password">
+  </div>
+  <button type="submit" class="signin">signin</button>
+  </div>
+ </form>
+ 
+ 
+ <script>
+    
+
+document.getElementById("signin").addEventListener("submit",async function (e){
+    e.preventDefault();
+const form=document.getElementById("signin")
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const errorElement=document.getElementById("error");
+    
+const response= await fetch('https://69631e082d146d9f58d2b96b.mockapi.io/signupform/signupform');
+    const userdata=  await response.json();// coverting into json storing in varaible
+    console.log(userdata);    
+const user = userdata.find(u => u.email === email && u.password === password);
+
+if(userdata)
+{
+    window.location.href='tourism.html';
+    console.log(window.location.href);
+    console.log(userdata);
+}
+else{
+   errorElement.textContent = 'Invalid email or password or enter the correct email and password';
+}
+})
+ </script>
+</body>
+</html>

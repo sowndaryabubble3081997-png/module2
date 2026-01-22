@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> 
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist\css\bootstrap.css">
+</head>
+
+
+<style>
+    .container{
+        background: #3F5EFB;
+        background: radial-gradient(circle,rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%);
+       
+        width: auto;
+        height: fit-content;
+       
+        border-radius: 10px;
+        margin-top: 100px;
+    }
+.figure-caption button{
+    background-color: gold;
+    border-radius: 10px;
+    margin-left: 200px;
+    margin-top: 10px;
+    width: 100px;
+    height: 50px;
+    font-family: cursive;
+    font-size: medium;
+
+    
+}
+
+.figure img{
+    margin-top: 50px;
+}
+
+.form-group{
+    margin-top: 80px;
+    margin-left: 12px;
+    font-family: cursive;
+    font-size: large;
+}
+ .signup{
+    margin-left: 250px;
+    background-color: pink;
+    font-family: cursive;
+    font-size: large;
+    margin-top: 10px;
+    border-radius: 5px;
+    
+}
+ .container h1{
+    text-align: center;
+    margin-top: 150px;
+    font-family: cursive;
+ }
+@media((min-width:400px)and (max-width:600px)){
+    .container{
+        width: 500px;
+        height: 500px;
+        background: #833AB4;
+        background: radial-gradient(circle,rgba(131, 58, 180, 1) 0%, rgba(253, 29, 29, 1) 69%, rgba(252, 176, 69, 1) 100%);
+    }
+
+}
+
+@media((min-width:400px)and (max-width:700px)){
+    .col-sm{
+        margin-left: 5px;
+        background: #020024;
+        background: linear-gradient(90deg,rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+    }
+
+}
+@media((min-width:320px)and (max-width:768px)){
+    .figure-caption button{
+        margin-left: 90px;
+        margin-top: 10px;
+    }
+
+}
+
+@media((min-width:320px)and (max-width:768px)){
+    .signup{
+        margin-left: 90px;
+        margin-top: 10px;
+      background: #EEAECA;
+background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(225, 233, 148, 1) 57%);
+    }
+
+}
+.navigation{
+    margin-left: 650px;
+}
+.navigation a{
+    color: black;
+}
+@media ((min-width:320px)and (max-width:768px)) {
+    .navigation{
+    margin-left: 50px;
+}
+}
+</style>
+<body>
+    <div class="container">
+        <h1>Sign up</h1>
+
+       
+  <div class="row">
+    <div class="col-sm">
+       <figure class="figure">
+  <img src="https://t4.ftcdn.net/jpg/03/08/38/83/360_F_308388341_kzxK7d31ZYO7FmBClxJmYuZZb6dn6a3g.jpg" class="animatedimage img-fluid rounded" alt="A generic square placeholder image with rounded corners in a figure. ">
+  <figcaption class="figure-caption"><button id="getstarted" onclick="getstarted">Get started</button></figcaption>
+</figure>
+</div>
+    
+
+<div class="col-sm">
+    <!-- form -->
+      <form id="signupform"  onsubmit="return validate()">
+        <input type="hidden" id="userid">
+        <div class="form-group">
+    <label >Full Name</label>
+    <input type="text" class="form-control" id="name" placeholder="">
+  </div>
+  <div class="form-group">
+    <label >Phone number</label>
+    <input type="number" class="form-control" id="number" placeholder="number">
+  </div>
+    <div class="form-group">
+    <label >City</label>
+    <input type="text" class="form-control" id="city" placeholder="city">
+  </div>
+  <div class="form-group ">
+    <label >Email address</label>
+    <input type="email" class="form-control" id="email" aria-describedby="emailHelp" placeholder="Enter email">
+    <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+  </div>
+  <div class="form-group">
+    <label >Password</label>
+    <input type="password" class="form-control" id="password" placeholder="Password">
+  </div>
+  <div class="form-group">
+    <label >Confirm Password</label>
+    <input type="password" class="form-control" id="confirmpassword" placeholder="Confirm Password">
+  </div>
+  <button type="submit" class="signup">signup</button>
+  <button type="reset" class="signup">reset</button>
+
+</form>
+<p id="error" style="color: red;"></p>
+   
+</div>
+
+
+    
+    
+</body>
+<script src="signup.js"></script>
+</html>
